@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI EdTech Question Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-card">
+        <div>
+          <p class="eyebrow">School demo dashboard</p>
+          <h1>AI Question Generator</h1>
+          <p class="hero-copy">
+            Create age-appropriate MCQs with detailed explanations, LaTeX-first output,
+            and clean KaTeX rendering.
+          </p>
+        </div>
+        <div class="hero-badge">
+          <span>MCQ</span>
+          <strong>4 options</strong>
+          <small>answers hidden until solutions</small>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <aside class="panel form-panel" aria-labelledby="generator-title">
+          <div class="panel-heading">
+            <p class="eyebrow">Generator controls</p>
+            <h2 id="generator-title">Build a paper</h2>
+          </div>
+
+          <form id="question-form" class="question-form">
+            <label>
+              <span>Standard/Class</span>
+              <select id="standard" name="standard" required>
+                <option value="Class 5">Class 5</option>
+                <option value="Class 6">Class 6</option>
+                <option value="Class 7">Class 7</option>
+                <option value="Class 8" selected>Class 8</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+                <option value="Class 11">Class 11</option>
+                <option value="Class 12">Class 12</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Subject</span>
+              <input
+                id="subject"
+                name="subject"
+                type="text"
+                value="Mathematics"
+                placeholder="Mathematics"
+                required
+              />
+            </label>
+
+            <label>
+              <span>Topic</span>
+              <input
+                id="topic"
+                name="topic"
+                type="text"
+                value="Linear Equations"
+                placeholder="Linear Equations"
+                required
+              />
+            </label>
+
+            <label>
+              <span>Difficulty Level</span>
+              <select id="level" name="level" required>
+                <option value="Easy">Easy</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Exam Target</span>
+              <select id="exam" name="exam" required>
+                <option value="General School" selected>General School</option>
+                <option value="NEET">NEET</option>
+                <option value="JEE Main">JEE Main</option>
+                <option value="JEE Advanced">JEE Advanced</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Number of Questions</span>
+              <input id="count" name="count" type="number" min="1" max="20" value="5" required />
+            </label>
+
+            <button id="generate-button" type="submit">
+              <span class="button-text">Generate Questions</span>
+              <span class="button-loader" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <p class="helper-text">
+            Backend endpoint: <code>/generate-questions</code>
+          </p>
+        </aside>
+
+        <section class="panel output-panel" aria-live="polite">
+          <div class="output-header">
+            <div>
+              <p class="eyebrow">LaTeX canvas</p>
+              <h2>Generated content</h2>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Generated output tabs">
+              <button
+                id="questions-tab"
+                class="tab active"
+                type="button"
+                data-tab="questions"
+                role="tab"
+                aria-selected="true"
+                aria-controls="questions-output"
+              >
+                Questions
+              </button>
+              <button
+                id="solutions-tab"
+                class="tab"
+                type="button"
+                data-tab="solutions"
+                role="tab"
+                aria-selected="false"
+                aria-controls="solutions-output"
+              >
+                Detailed Solutions
+              </button>
+            </div>
+          </div>
+
+          <div id="error-message" class="error-message" hidden></div>
+
+          <article
+            id="questions-output"
+            class="latex-canvas tab-panel"
+            role="tabpanel"
+            aria-labelledby="questions-tab"
+          >
+            <div class="empty-state">
+              <p class="empty-kicker">Ready when you are</p>
+              <h3>Choose a topic and generate classroom-ready MCQs.</h3>
+              <p>
+                Questions will appear here without answers. Switch to Detailed Solutions
+                when you want explanations.
+              </p>
+            </div>
+          </article>
+
+          <article
+            id="solutions-output"
+            class="latex-canvas tab-panel"
+            role="tabpanel"
+            aria-labelledby="solutions-tab"
+            hidden
+          >
+            <div class="empty-state">
+              <p class="empty-kicker">Solutions canvas</p>
+              <h3>Generate questions first to view detailed solutions.</h3>
+              <p>
+                Once generated, this tab will show correct answers, step-by-step explanations,
+                formulas, and helpful option reasoning.
+              </p>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+      onload="window.katexAutoRenderReady = true"
+    ></script>
+    <script defer src="/static/app.js"></script>
+  </body>
+</html>
